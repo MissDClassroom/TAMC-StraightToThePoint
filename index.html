@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Straight to the Point - Terminale AMC (B1-C1)</title>
+    <style>
+        /* BASE & LAYOUT */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Dégradé de fond plus doux */
+            background: linear-gradient(135deg, #a8c0ff 0%, #c2e9fb 50%, #e0c3fc 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* HEADER */
+        .header {
+            /* Dégradé d'en-tête dynamique */
+            background: linear-gradient(135deg, #4F7CF4 0%, #764ba2 100%);
+            color: white; /* Titres en blanc */
+            padding: 50px 40px;
+            text-align: center; /* Centré */
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Motif abstrait pour rendre plus joli */
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.08)"/></svg>');
+            opacity: 0.8;
+            background-size: 100px 100px;
+        }
+        .header h1 { 
+            font-size: 2.8em; /* Légèrement plus grand */
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; /* Plus d'espace */
+            position: relative;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+        .header p { 
+            font-size: 1.3em; /* Plus grand */
+            opacity: 0.95; 
+            position: relative;
+        }
+        .content { padding: 40px; }
+        .section { margin-bottom: 50px; }
+        .section-title {
+            /* Titres de section plus doux */
+            background: linear-gradient(135deg, #89b0f7 0%, #a8c0ff 100%);
+            color: white; /* Titres de section aussi en blanc */
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.6em; /* Plus visible */
+            margin-bottom: 25px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(137, 176, 247, 0.4);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* THEORY BOXES */
+        .theory-box {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border-left: 5px solid #89b0f7;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        /* Meilleur contraste pour les exemples */
+        .bad-example { 
+            background: linear-gradient(135deg, #ffebee 0%, #fff5f7 100%);
+            border: 2px solid #ff8a9b; 
+            padding: 20px; 
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(255, 138, 155, 0.15);
+        }
+        .good-example { 
+            background: linear-gradient(135deg, #e8f8f5 0%, #f0fdf9 100%);
+            border: 2px solid #7dd3c0; 
+            padding: 20px; 
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(125, 211, 192, 0.15);
+        }
+        .bad-example::before { 
+            content: "❌ INEFFICIENT"; 
+            color: #e91e63; /* Couleur forte */
+        }
+        .good-example::before { 
+            content: "✅ STRAIGHT TO THE POINT"; 
+            color: #00a896; /* Couleur forte */
+        }
+        .strategy-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .step {
+            background: linear-gradient(135deg, #a8c0ff 0%, #c2e9fb 100%);
+            color: #2d3561;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(168, 192, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .step:hover { transform: translateY(-5px); }
+        .step-number { 
+            font-size: 2.8em; /* Plus grand */
+            font-weight: bold; 
+            margin-bottom: 10px;
+            color: #4F7CF4; /* Bleu accentué */
+        }
+        .step h3 { margin-bottom: 10px; }
+        .tips-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border-left: 5px solid #ffc85e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(255, 200, 94, 0.15);
+        }
+        .tips-box h4 { color: #f77f00; margin-bottom: 10px; }
+
+        /* EXERCISE STYLES */
+        .exercise-box {
+            background: linear-gradient(135deg, #fafbff 0%, #f5f7ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .exercise-item {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #a8c0ff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .exercise-item:hover { transform: translateX(5px); }
+        .production-area {
+            background: linear-gradient(135deg, #fff0f0 0%, #fff5f5 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 6px solid #ff8a9b;
+            box-shadow: 0 2px 15px rgba(255, 138, 155, 0.25);
+        }
+        .production-area h3 { color: #e91e63; }
+
+        /* TEXTAREA & BUTTONS */
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            margin-top: 10px;
+            transition: border-color 0.3s ease;
+            background: #fafbff;
+        }
+        textarea:focus { 
+            outline: none; 
+            border-color: #a8c0ff;
+            background: white;
+        }
+        .btn {
+            background: linear-gradient(135deg, #4F7CF4 0%, #667eea 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            box-shadow: 0 4px 15px rgba(79, 124, 244, 0.3);
+        }
+        .btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(79, 124, 244, 0.5); 
+        }
+
+        /* Bouton Copier Spécifique */
+        .copy-btn {
+            background: linear-gradient(135deg, #7dd3c0 0%, #00a896 100%);
+            margin-top: 30px;
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.4);
+        }
+        .copy-btn:hover {
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.6);
+        }
+
+        .answer-box {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f9fb 100%);
+            border-left: 4px solid #64b5f6;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 2px 10px rgba(100, 181, 246, 0.15);
+        }
+        .answer-box.show { display: block; animation: slideDown 0.3s ease; }
+        
+        /* MATCHING EXERCISE SPECIFIC STYLES */
+        .matching-exercise { margin: 30px 0; }
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .match-item {
+            background: linear-gradient(135deg, #fafbff 0%, #f5f7ff 100%);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .match-item:hover { 
+            background: linear-gradient(135deg, #e8ebff 0%, #f0f3ff 100%);
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+        }
+        .match-item.selected { 
+            border-color: #4F7CF4; /* Bleu vif pour la sélection */
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0f6ff 100%);
+            transform: scale(1.03); 
+        }
+        .match-item.matched { 
+            opacity: 0.9; 
+            cursor: pointer; /* Peut toujours être recliqué pour défaire */
+            border-style: solid !important; /* Rendre le style solide pour le matched */
+        }
+        .match-item.correct { 
+            border-color: #7dd3c0 !important; 
+            background: linear-gradient(135deg, #e8f8f5 0%, #f0fdf9 100%) !important;
+            animation: successPulse 0.5s ease; 
+        }
+        .match-item.incorrect { 
+            border-color: #ff8a9b !important; 
+            background: linear-gradient(135deg, #ffebee 0%, #fff5f7 100%) !important;
+            animation: errorShake 0.5s ease; 
+        }
+        @keyframes successPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes errorShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .number-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4F7CF4 0%, #89b0f7 100%);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(79, 124, 244, 0.4);
+        }
+        .left-item { font-weight: 600; font-size: 0.95em; } /* Texte plus petit pour le contexte */
+        .right-item { font-weight: 700; text-align: center; font-size: 1.1em; }
+        
+        /* Couleurs douces distinctes pour chaque paire (utilisées dans JS) */
+        .match-item.pair-1 { border-color: #ff8a9b !important; background: linear-gradient(135deg, #ffe5e9 0%, #fff0f2 100%) !important; }
+        .match-item.pair-2 { border-color: #7dd3c0 !important; background: linear-gradient(135deg, #e5f9f5 0%, #f0fcf9 100%) !important; }
+        .match-item.pair-3 { border-color: #64b5f6 !important; background: linear-gradient(135deg, #e3f2fd 0%, #f0f7fc 100%) !important; }
+        .match-item.pair-4 { border-color: #ffb366 !important; background: linear-gradient(135deg, #fff3e0 0%, #fff8f0 100%) !important; }
+        .match-item.pair-5 { border-color: #aed581 !important; background: linear-gradient(135deg, #f1f8e9 0%, #f7fcf0 100%) !important; }
+        .match-item.pair-6 { border-color: #ffd54f !important; background: linear-gradient(135deg, #fffde7 0%, #fffef5 100%) !important; }
+        .match-item.pair-7 { border-color: #ba68c8 !important; background: linear-gradient(135deg, #f3e5f5 0%, #f9f0fa 100%) !important; }
+        .match-item.pair-8 { border-color: #f06292 !important; background: linear-gradient(135deg, #fce4ec 0%, #fef0f5 100%) !important; }
+        .match-item.pair-9 { border-color: #81c784 !important; background: linear-gradient(135deg, #e8f5e9 0%, #f1faf2 100%) !important; }
+        .match-item.pair-10 { border-color: #9fa8da !important; background: linear-gradient(135deg, #e8eaf6 0%, #f0f1f8 100%) !important; }
+        
+        /* LINK HOVER EFFECTS */
+        a:hover { color: #764ba2 !important; }
+
+        /* HR STYLING */
+        hr {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e0e7ff, transparent);
+            margin: 40px 0;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .comparison, .strategy-steps, .matching-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2em; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Straight to the Point</h1>
+            <p>Master the Art of Concise Writing for Your Bac Synthesis (B1-C1)</p>
+        </div>
+
+        <div class="content">
+
+            <div class="theory-box" style="margin-bottom: 40px; border-left-color: #ffc85e; background: linear-gradient(135deg, #fffbf0 0%, #fff9e6 100%); box-shadow: 0 2px 15px rgba(255, 200, 94, 0.2);">
+                <h3 style="color: #f77f00;">🗺️ Quick Navigation - Ready to dive in? 🚀</h3>
+                <ul style="margin-left: 25px; margin-top: 15px; line-height: 2;">
+                    <li><a href="#theory" style="color: #4F7CF4; text-decoration: none; font-weight: bold; transition: color 0.3s;">📚 PART 1: Why "Straight to the Point" Matters (Theory)</a></li>
+                    <li><a href="#ex1" style="color: #4F7CF4; text-decoration: none; font-weight: bold; transition: color 0.3s;">✏️ EXERCISE 1: Precise Verbs Matching (Level B1→B2)</a></li>
+                    <li><a href="#ex2" style="color: #4F7CF4; text-decoration: none; font-weight: bold; transition: color 0.3s;">✏️ EXERCISE 2 & 3: Syntax Combination (Level B2)</a></li>
+                    <li><a href="#ex4" style="color: #4F7CF4; text-decoration: none; font-weight: bold; transition: color 0.3s;">✏️ EXERCISE 4: Power Adjectives (Level B2→C1)</a></li>
+                    <li><a href="#ex5" style="color: #4F7CF4; text-decoration: none; font-weight: bold; transition: color 0.3s;">✏️ EXERCISE 5: Linking Words for Analysis (Level B2→C1)</a></li>
+                    <li><a href="#prod" style="color: #e91e63; text-decoration: none; font-weight: bold; transition: color 0.3s;">🎨 EXERCISE 6 & 7: Production Challenge (Class Correction) 🌟</a></li>
+                </ul>
+            </div>
+
+            <div class="section" id="theory">
+                <div class="section-title">📚 PART 1: Why "Straight to the Point" Matters</div>
+                
+                <div class="theory-box">
+                    <h3>🎯 The Challenge: Beat the Word Count! 🥊</h3>
+                    <p>You have <strong>500 words maximum</strong> to synthesise documents for your Bac. Every word counts! Your goal is to move from B1-level simple sentences to <strong>C1-level academic efficiency</strong>.</p>
+                    <ul style="margin-left: 25px; margin-top: 15px;">
+                        <li>❌ Using 4 sentences where 1 would do (Word Count Killer! 😱)</li>
+                        <li>❌ Repeating the same idea in different words (Redundancy! 😴)</li>
+                        <li>❌ Using vague vocabulary like "talks about" or "says" (Weak Style! 📉)</li>
+                        <li>❌ Writing simple sentences instead of combining ideas (B1-Level Syntax! 🧱)</li>
+                    </ul>
+                </div>
+                
+                <div class="tips-box">
+                    <h4>📝 ACTION: Vocabulary Upgrade 🚀</h4>
+                    <p>Whenever you encounter a stronger verb, adjective, or noun in this document or in the exercises, <strong>copy the word or the synonym pair into your notebook.</strong> Building a bank of C1 vocabulary is key to writing efficiently!</p>
+                </div>
+
+                <div class="comparison">
+                    <div class="bad-example">
+                        <p><strong>4 sentences = 60 words (B1 Level):</strong></p>
+                        <p style="margin-top: 10px;">The document talks about climate change. It says that it is a problem. Many countries are affected by this issue. The author thinks we need to act quickly.</p>
+                    </div>
+                    <div class="good-example">
+                        <p><strong>1 sentence = 18 words (C1 Level):</strong></p>
+                        <p style="margin-top: 10px;">The document <strong>highlights</strong> climate change as an <strong>urgent global crisis</strong> requiring <strong>immediate international action</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="theory-box">
+                    <h3>🔑 What Changed? (The Condensation Technique) 💡</h3>
+                    <ul style="margin-left: 25px; margin-top: 15px;">
+                        <li>✂️ <strong>Elimination:</strong> Removed vague verbs ("talks about," "says that," "thinks")</li>
+                        <li>💪 <strong>Upgrade:</strong> Used precise nouns & adjectives ("urgent global crisis" instead of "problem")</li>
+                        <li>🔗 <strong>Combination:</strong> Merged four simple ideas into one complex sentence.</li>
+                        <li>🎯 <strong>Focus:</strong> Only the core information remains (topic + argument + action).</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 40px; color: #4F7CF4; font-size: 1.8em; text-align: center;">⚡ The 3-Step Condensation Method</h3>
+                
+                <div class="strategy-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>IDENTIFY (The Core) 🧐</h3>
+                        <p>Find the <strong>Subject</strong>, the <strong>Action</strong> (strong verb), and the <strong>Object</strong> (key concept). Strip away examples.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>SELECT (The Upgrade) ✨</h3>
+                        <p>Replace weak vocabulary (verbs, adjectives, nouns) with <strong>precise, powerful academic terms</strong> (B2/C1).</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>COMBINE (The Efficiency) ⛓️</h3>
+                        <p>Use sophisticated <strong>syntax tools</strong> (clauses, phrases, linking words) to merge 2 or 3 ideas into a single, dense sentence.</p>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <h4>💡 Power Vocabulary Upgrade</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div>
+                            <strong style="color: #dc3545;">❌ Weak Verbs:</strong> talks about, says, thinks, shows, is about
+                        </div>
+                        <div>
+                            <strong style="color: #28a745;">✅ Strong Verbs (C1):</strong> explores, contends, advocates, examines, addresses, underscores, demonstrates
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div>
+                            <strong style="color: #dc3545;">❌ Weak Adjectives:</strong> big, good, bad, important, interesting, shocking
+                        </div>
+                        <div>
+                            <strong style="color: #28a745;">✅ Strong Adjectives (C1):</strong> significant, beneficial, detrimental, compelling, crucial, groundbreaking, alarming, contentious
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-box">
+                    <h3>🔧 Key Syntax Tools to Combine Ideas</h3>
+                    <ol style="margin-left: 25px; margin-top: 15px; line-height: 2;">
+                        <li><strong>Relative clauses:</strong> <span class="highlight">who, which, that, where</span> (Ex: <em>The study, <strong>which was published</strong> recently...</em>)</li>
+                        <li><strong>Participial phrases:</strong> <span class="highlight">-ing, -ed forms</span> (Ex: <em><strong>Concerned by the data,</strong> the report proposes...</em>)</li>
+                        <li><strong>Appositive phrases:</strong> <span class="highlight">renaming nouns with a phrase</span> (Ex: <em>The EU, <strong>a major political bloc,</strong> seeks...</em>)</li>
+                        <li><strong>Subordinate clauses:</strong> <span class="highlight">whilst, although, because, since</span> (Ex: <em><strong>Although the cost is high,</strong> the project is necessary.</em>)</li>
+                        <li><strong>Linking words:</strong> <span class="highlight">however, moreover, nevertheless, consequently</span> (Ex: <em>The policy is controversial; <strong>nevertheless,</strong> it gained support.</em>)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">✏️ PART 2: Progressive Practice Exercises (Self-Correction) 🎉</div>
+
+                <div class="matching-exercise" id="ex1">
+                    <h3>Exercise 1: Precise Verbs Matching (Level B1 → B2)</h3>
+                    <p><strong>Instructions:</strong> Match the analytical intention (left) with the single most precise verb (right). <strong>Click on any matched pair to undo the selection.</strong> Use the "Check My Answers" button to see your score.</p>
+                    
+                    <div class="matching-grid">
+                        <div class="match-left">
+                            <div class="match-item left-item" data-id="1" data-answer="explores">
+                                <span class="number-badge">1</span>
+                                The document simply <b>covers</b> the entire topic →
+                            </div>
+                            <div class="match-item left-item" data-id="2" data-answer="contends">
+                                <span class="number-badge">2</span>
+                                The author <b>asserts a debatable viewpoint</b> →
+                            </div>
+                            <div class="match-item left-item" data-id="3" data-answer="demonstrates">
+                                <span class="number-badge">3</span>
+                                The data <b>proves</b> a pattern or trend →
+                            </div>
+                            <div class="match-item left-item" data-id="4" data-answer="examines">
+                                <span class="number-badge">4</span>
+                                The report <b>investigates</b> a complex issue closely →
+                            </div>
+                            <div class="match-item left-item" data-id="5" data-answer="advocates">
+                                <span class="number-badge">5</span>
+                                The writer <b>argues in favour</b> of a solution →
+                            </div>
+                            <div class="match-item left-item" data-id="6" data-answer="underscores">
+                                <span class="number-badge">6</span>
+                                The text <b>stresses the importance</b> of a factor →
+                            </div>
+                            <div class="match-item left-item" data-id="7" data-answer="addresses">
+                                <span class="number-badge">7</span>
+                                The article <b>directs attention to</b> a specific problem →
+                            </div>
+                            <div class="match-item left-item" data-id="8" data-answer="reveals">
+                                <span class="number-badge">8</span>
+                                The findings <b>make hidden information known</b> →
+                            </div>
+                        </div>
+                        <div class="match-right">
+                            <div class="match-item right-item" data-value="advocates">advocates for</div>
+                            <div class="match-item right-item" data-value="explores">explores</div>
+                            <div class="match-item right-item" data-value="contends">contends that</div>
+                            <div class="match-item right-item" data-value="underscores">underscores</div>
+                            <div class="match-item right-item" data-value="examines">examines</div>
+                            <div class="match-item right-item" data-value="demonstrates">demonstrates</div>
+                            <div class="match-item right-item" data-value="addresses">addresses</div>
+                            <div class="match-item right-item" data-value="reveals">reveals</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="checkMatching()">✅ Check My Answers</button>
+                        <button class="btn" onclick="resetMatching()">🔄 Reset Exercise</button>
+                    </div>
+                    <div id="matching-feedback" style="margin-top: 20px; font-size: 1.2em; font-weight: bold;"></div>
+                    <div id="matches-display" style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; display: none;">
+                        <h4 style="margin-bottom: 15px; color: #4F7CF4;">Your Matches:</h4>
+                        <div id="matches-list"></div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="exercise-box" id="ex2">
+                    <h3>Exercise 2: Combining with Relative Clauses (Level B2) 🔗</h3>
+                    <p>Combine each pair of simple sentences into <strong>ONE efficient sentence</strong> using relative pronouns (who, which, that, where). Aim for conciseness.</p>
+                    
+                    <div class="exercise-item" style="background: #e8f4f8; border-left: 4px solid #2196F3;">
+                        <strong>📌 EXAMPLE:</strong> The study focuses on teenagers. + Teenagers spend hours on social media.
+                        <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;">
+                            <strong>→ The study focuses on teenagers who spend hours on social media.</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>1.</strong> The document addresses climate change. + Climate change threatens biodiversity.
+                        <textarea id="ex2-1" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex2-1', 'The document addresses climate change, which threatens biodiversity.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex2-1"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>2.</strong> The author examines poverty. + Poverty affects millions of people worldwide.
+                        <textarea id="ex2-2" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex2-2', 'The author examines poverty, which affects millions of people worldwide.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex2-2"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>3.</strong> The text focuses on London. + London has experienced significant gentrification.
+                        <textarea id="ex2-3" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex2-3', 'The text focuses on London, which has experienced significant gentrification.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex2-3"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>4.</strong> The report mentions activists. + These activists campaign for human rights.
+                        <textarea id="ex2-4" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex2-4', 'The report mentions activists who campaign for human rights.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex2-4"></div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="exercise-box">
+                    <h3>Exercise 3: Using Participial Phrases (Level B2 → C1) ✂️</h3>
+                    <p>Combine the sentences using a <strong>participial phrase</strong> (-ing or -ed form) to reduce the word count and create a more sophisticated flow.</p>
+                    
+                    <div class="exercise-item" style="background: #e8f4f8; border-left: 4px solid #2196F3;">
+                        <strong>📌 EXAMPLE:</strong> The author is inspired by recent events. + She advocates for social reform.
+                        <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;">
+                            <strong>→ Inspired by recent events, the author advocates for social reform.</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>1.</strong> The government is confronted with criticism. + It defends its immigration policy.
+                        <textarea id="ex3-1" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex3-1', 'Confronted with criticism, the government defends its immigration policy.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex3-1"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>2.</strong> The study was published in 2023. + It reveals alarming statistics about inequality.
+                        <textarea id="ex3-2" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex3-2', 'Published in 2023, the study reveals alarming statistics about inequality.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex3-2"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>3.</strong> Citizens are concerned about privacy. + They demand stricter regulations.
+                        <textarea id="ex3-3" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex3-3', 'Concerned about privacy, citizens demand stricter regulations.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex3-3"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>4.</strong> Technology has evolved rapidly. + It has created new ethical dilemmas.
+                        <textarea id="ex3-4" placeholder="Write your combined sentence here..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex3-4', 'Having evolved rapidly, technology has created new ethical dilemmas.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex3-4"></div>
+                    </div>
+                </div>
+                
+                <hr>
+
+                <div class="exercise-box" id="ex4">
+                    <h3>Exercise 4: Replace Weak Phrases with Strong Adjectives (Level C1) 💪</h3>
+                    <p>Reduce the underlined phrase/clause to <strong>ONE powerful adjective</strong> to make the sentence highly efficient. Write the new adjective in the box.</p>
+                    
+                    <div class="exercise-item" style="background: #e8f4f8; border-left: 4px solid #2196F3;">
+                        <strong>📌 EXAMPLE:</strong> The report presents data <u>that is very convincing</u>.
+                        <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 5px;">
+                            <strong>→ The report presents <span class="highlight">compelling</span> data.</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>1.</strong> The study reveals statistics <u>that are very shocking and surprising</u>.
+                        <textarea id="ex4-1" placeholder="Replace with ONE adjective (e.g., 'alarming')..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex4-1', 'The study reveals alarming/startling statistics.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex4-1"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>2.</strong> The article examines a problem <u>that is very serious and important</u>.
+                        <textarea id="ex4-2" placeholder="Replace with ONE adjective (e.g., 'critical')..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex4-2', 'The article examines a critical/crucial problem.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex4-2"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>3.</strong> The document discusses an issue <u>that causes a lot of debate and disagreement</u>.
+                        <textarea id="ex4-3" placeholder="Replace with ONE adjective (e.g., 'contentious')..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex4-3', 'The document discusses a contentious/controversial issue.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex4-3"></div>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>4.</strong> The author presents evidence <u>that cannot be argued against or denied</u>.
+                        <textarea id="ex4-4" placeholder="Replace with ONE adjective (e.g., 'irrefutable')..."></textarea>
+                        <button class="btn" onclick="showAnswer('ex4-4', 'The author presents irrefutable/indisputable evidence.')">Show Answer</button>
+                        <div class="answer-box" id="answer-ex4-4"></div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="matching-exercise" id="ex5">
+                    <h3>Exercise 5: Linking Words for Sophisticated Flow (Level B2 → C1) 🎯</h3>
+                    <p><strong>Instructions:</strong> Match the desired <b>Logical Function</b> (left) with the single most suitable <b>Academic Linker</b> (right). <b>Click on any matched pair to undo the selection.</b> Use the "Check My Answers" button to see your score.</p>
+                    
+                    <div class="theory-box" style="margin: 20px 0;">
+                        <h4>💡 Why Linking Words Matter for Analysis</h4>
+                        <p>Advanced connectors help you <b>show complex analytical relationships</b> efficiently, moving beyond simple addition to express contrast, causality, or concession in a single, powerful flow.</p>
+                        <p><strong>Example Analysis:</strong> <em>The policy is controversial; <strong>nevertheless,</strong> it gained support.</em> The word <strong>'nevertheless'</strong> establishes a complex <b>concessive relationship</b>, highlighting that the policy's success holds true *despite* its contentious nature.</p>
+                    </div>
+
+                    <div class="matching-grid">
+                        <div class="match-left">
+                            <div class="match-item left-item" data-id="9" data-answer="moreover">
+                                <span class="number-badge">1</span>
+                                <b>Adding</b> a major point to the previous one →
+                            </div>
+                            <div class="match-item left-item" data-id="10" data-answer="nevertheless">
+                                <span class="number-badge">2</span>
+                                Showing that something is true <b>despite</b> what came before →
+                            </div>
+                            <div class="match-item left-item" data-id="11" data-answer="consequently">
+                                <span class="number-badge">3</span>
+                                Introducing a <b>direct result</b> or outcome →
+                            </div>
+                            <div class="match-item left-item" data-id="12" data-answer="furthermore">
+                                <span class="number-badge">4</span>
+                                Providing an <b>extra, related idea</b> of equal importance →
+                            </div>
+                            <div class="match-item left-item" data-id="13" data-answer="conversely">
+                                <span class="number-badge">5</span>
+                                Highlighting a <b>direct opposition/reversal</b> of opinion or trend →
+                            </div>
+                            <div class="match-item left-item" data-id="14" data-answer="notably">
+                                <span class="number-badge">6</span>
+                                Pointing out a <b>specific, key example</b> →
+                            </div>
+                            <div class="match-item left-item" data-id="15" data-answer="whilst">
+                                <span class="number-badge">7</span>
+                                Contrasting two facts <b>simultaneously</b> or over time →
+                            </div>
+                            <div class="match-item left-item" data-id="16" data-answer="thereby">
+                                <span class="number-badge">8</span>
+                                Explaining that the first clause <b>causes</b> the second action →
+                            </div>
+                        </div>
+                        <div class="match-right">
+                            <div class="match-item right-item" data-value="moreover">moreover</div>
+                            <div class="match-item right-item" data-value="nevertheless">nevertheless</div>
+                            <div class="match-item right-item" data-value="consequently">consequently</div>
+                            <div class="match-item right-item" data-value="furthermore">furthermore</div>
+                            <div class="match-item right-item" data-value="conversely">conversely</div>
+                            <div class="match-item right-item" data-value="notably">notably</div>
+                            <div class="match-item right-item" data-value="whilst">whilst</div>
+                            <div class="match-item right-item" data-value="thereby">thereby</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="checkMatchingLinkers()">✅ Check My Answers</button>
+                        <button class="btn" onclick="resetMatchingLinkers()">🔄 Reset Exercise</button>
+                    </div>
+                    <div id="matching-feedback-linkers" style="margin-top: 20px; font-size: 1.2em; font-weight: bold;"></div>
+                    <div id="matches-display-linkers" style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; display: none;">
+                        <h4 style="margin-bottom: 15px; color: #4F7CF4;">Your Matches:</h4>
+                        <div id="matches-list-linkers"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="prod">
+                <div class="section-title">🎨 PART 3: Production Challenge (Correction in Class) ✍️</div>
+
+                <div class="production-area">
+                    <h3>Exercise 6: Condensation Challenge (The Final Synthesis Step) 🥇</h3>
+                    <p><strong>Instructions:</strong> Apply all the techniques you learnt (Identify, Select, Combine) to reduce these sets of 4 simple sentences to <strong>1 efficient sentence (max 25 words)</strong>.</p>
+
+                    <div class="exercise-item">
+                        <strong>Set 1:</strong> <span style="background: #ff8a9b; color: white; padding: 2px 8px; border-radius: 5px; font-weight: bold;">60 words → max 25 words</span>
+                        <p style="margin: 10px 0; font-style: italic;">The article is about education. It talks about how technology is changing classrooms. Many teachers use digital tools now. The author thinks this is positive.</p>
+                        <textarea id="prod-1" placeholder="Write your condensed sentence here..."></textarea>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>Set 2:</strong> <span style="background: #ff8a9b; color: white; padding: 2px 8px; border-radius: 5px; font-weight: bold;">54 words → max 25 words</span>
+                        <p style="margin: 10px 0; font-style: italic;">The document discusses immigration. Immigration is a controversial topic. Some people support it and others oppose it. The text presents both perspectives.</p>
+                        <textarea id="prod-2" placeholder="Write your condensed sentence here..."></textarea>
+                    </div>
+
+                    <div class="exercise-item">
+                        <strong>Set 3:</strong> <span style="background: #ff8a9b; color: white; padding: 2px 8px; border-radius: 5px; font-weight: bold;">52 words → max 25 words</span>
+                        <p style="margin: 10px 0; font-style: italic;">The report examines youth unemployment. This is a serious problem in Europe. Many young people cannot find jobs. Governments need to create solutions.</p>
+                        <textarea id="prod-3" placeholder="Write your condensed sentence here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="production-area">
+                    <h3>Exercise 7: Real Exam Conditions (Full Text Summary) ⏳</h3>
+                    <p><strong>Instructions:</strong> Read this short text and write a <strong>ONE-SENTENCE summary (max 35 words)</strong> that captures the essential information (main topic + core debate/finding).</p>
+                    
+                    <div class="theory-box">
+                        <p style="text-align: justify;">In recent years, remote work has become increasingly common. The COVID-19 pandemic accelerated this trend dramatically. Many companies discovered that employees could be productive from home. However, challenges emerged. Some workers felt isolated and struggled to separate professional and personal life. Others appreciated the flexibility and time saved on commuting. Experts now debate whether remote work will remain the norm or if a hybrid model will prevail. Some companies are calling employees back to offices, whilst others have embraced permanent remote arrangements.</p>
+                    </div>
+                    
+                    <textarea id="prod-6" placeholder="Write your one-sentence summary here..."></textarea>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <button class="btn copy-btn" onclick="copyAllAnswers()">Bon travail 👋 Clique ici pour copier tes réponses et colle les dans une perle que tu partageras avec moi</button>
+            
+            <hr>
+
+            <div class="section" style="background: linear-gradient(135deg, #a8c0ff 0%, #c2e9fb 50%, #e0c3fc 100%); padding: 40px; border-radius: 15px; color: #2d3561; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <h2 style="margin-bottom: 20px; text-align: center; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">🎯 KEY TAKEAWAYS: Be Efficient! 💯</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #4F7CF4; margin-bottom: 10px;">✓ Core Idea 💡</h3>
+                        <p style="color: #2d3561;">Focus on <strong>ONE main idea</strong> per sentence to maximise information density.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #4F7CF4; margin-bottom: 10px;">✓ Vocabulary 📝</h3>
+                        <p style="color: #2d3561;">Replace vague verbs with precise academic vocabulary (explores, contends, demonstrates).</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #4F7CF4; margin-bottom: 10px;">✓ Syntax 📐</h3>
+                        <p style="color: #2d3561;">Use relative clauses, participial phrases, and subordination to combine ideas efficiently.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #4F7CF4; margin-bottom: 10px;">✓ Adjectives 🌟</h3>
+                        <p style="color: #2d3561;">One powerful adjective (alarming, crucial, groundbreaking) beats a wordy phrase every time.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #4F7CF4; margin-bottom: 10px;">✓ Linking Words 🔀</h3>
+                        <p style="color: #2d3561;">Advanced connectors (moreover, nevertheless, consequently) create sophisticated flow.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #f77f00; margin-bottom: 10px;">💡 Remember 🥳</h3>
+                        <p style="color: #2d3561;">Being concise = writing efficiently, not writing less! Every word must earn its place.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================================================= */
+        /* JAVASCRIPT CORRIGÉ POUR L'INTERACTIVITÉ (EXO 1 & 5)                       */
+        /* La logique est maintenant basée sur l'ID du conteneur (ex1 ou ex5) pour être robuste. */
+        /* ========================================================================= */
+        let selectedLeft = null;
+        const matches = {}; // Exo 1
+        const matchesLinkers = {}; // Exo 5
+        const colourPairs = {
+            '1': 'pair-1', '2': 'pair-2', '3': 'pair-3', '4': 'pair-4',
+            '5': 'pair-5', '6': 'pair-6', '7': 'pair-7', '8': 'pair-8',
+            '9': 'pair-9', '10': 'pair-10', '11': 'pair-1', '12': 'pair-2',
+            '13': 'pair-3', '14': 'pair-4', '15': 'pair-5', '16': 'pair-6'
+        };
+
+        // DÉFINITION ROBUSTE POUR DÉTERMINER L'EXERCICE (ID pour l'annulation, Element pour le clic)
+        function isLinkersExo(input) {
+            if (typeof input === 'string' || typeof input === 'number') {
+                // Input est un ID (ex: '9') - Utilisé pour les lookups dans les maps
+                return parseInt(input) >= 9 && parseInt(input) <= 16;
+            } else if (input instanceof Element) {
+                // Input est un élément (cliqué) - Utilisé pour la logique de clic
+                const container = input.closest('.matching-exercise');
+                return container && container.id === 'ex5';
+            }
+            return false;
+        }
+
+        // Trouve si un élément fait partie d'une paire existante (nécessaire pour l'annulation)
+        function findExistingMatch(element) {
+            // Unmatched right items will return null, allowing the matching process to start.
+            // Matched items must be in either matches or matchesLinkers.
+
+            // Check in Verbs set
+            for (const matchId in matches) {
+                if (matches[matchId].leftElement === element || matches[matchId].rightElement === element) return matchId;
+            }
+            // Check in Linkers set
+            for (const matchId in matchesLinkers) {
+                if (matchesLinkers[matchId].leftElement === element || matchesLinkers[matchId].rightElement === element) return matchId;
+            }
+            return null;
+        }
+
+        // --- GESTIONNAIRE DE CLIC PRINCIPAL ---
+        document.querySelectorAll('.match-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const isLeftItem = this.classList.contains('left-item');
+                
+                // 1. Check for existing match (gestion de l'annulation)
+                const existingMatchId = findExistingMatch(this);
+                if (existingMatchId) {
+                    const removeFunc = isLinkersExo(existingMatchId) ? removeMatchLinker : removeMatch;
+                    removeFunc(existingMatchId);
+                    selectedLeft = null;
+                    return;
+                }
+
+                // 2. Gestion de la sélection à gauche
+                if (isLeftItem) {
+                    const currentIsLinker = isLinkersExo(this); // Vérification par conteneur
+                    
+                    // Si déjà sélectionné, désélectionner
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        selectedLeft = null;
+                    } else {
+                        // Désélectionner les autres éléments de gauche du même exercice
+                        document.querySelectorAll('.left-item').forEach(el => {
+                            if (isLinkersExo(el) === currentIsLinker) {
+                                el.classList.remove('selected');
+                            }
+                        });
+                        this.classList.add('selected');
+                        selectedLeft = this;
+                    }
+
+                // 3. Gestion de la création de paire à droite
+                } else if (selectedLeft) {
+                    // Vérification robuste: les deux éléments doivent appartenir au même exercice (ex1 ou ex5)
+                    const selectedIsLinker = isLinkersExo(selectedLeft);
+                    const clickedIsLinker = isLinkersExo(this);
+                    
+                    // FIX: Si les deux éléments ne sont pas du même exercice, ignorer le clic et réinitialiser
+                    if (selectedIsLinker !== clickedIsLinker) {
+                        // Optionnel: feedback visuel de mauvaise sélection
+                        selectedLeft.classList.remove('selected');
+                        selectedLeft = null;
+                        return; 
+                    }
+                    
+                    const selectedLeftId = selectedLeft.dataset.id;
+                    const rightValue = this.dataset.value;
+                    const matchSet = selectedIsLinker ? matchesLinkers : matches;
+                    
+                    // Créer la nouvelle paire
+                    matchSet[selectedLeftId] = {
+                        value: rightValue,
+                        leftElement: selectedLeft,
+                        rightElement: this
+                    };
+                    
+                    // Appliquer les styles et désélectionner l'élément de gauche
+                    const pairClass = colourPairs[selectedLeftId];
+                    selectedLeft.classList.add('matched', pairClass);
+                    this.classList.add('matched', pairClass);
+                    selectedLeft.classList.remove('selected');
+                    
+                    // Mettre à jour l'affichage
+                    if (selectedIsLinker) {
+                        updateMatchesDisplayLinkers();
+                    } else {
+                        updateMatchesDisplay();
+                    }
+                    
+                    selectedLeft = null;
+                }
+            });
+        });
+
+
+        // --- DISPLAY FUNCTIONS ---
+
+        function updateMatchesDisplay() {
+            const display = document.getElementById('matches-display');
+            const list = document.getElementById('matches-list');
+            if (Object.keys(matches).length > 0) {
+                display.style.display = 'block';
+                list.innerHTML = '';
+                Object.keys(matches).sort((a, b) => parseInt(a) - parseInt(b)).forEach(id => {
+                    const match = matches[id];
+                    const leftText = match.leftElement.textContent.trim().replace(/^\d+\s*/, '');
+                    const rightText = match.rightElement.textContent.trim();
+                    const matchDiv = document.createElement('div');
+                    matchDiv.style.cssText = `margin: 8px 0; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 15px; background: ${match.leftElement.classList.contains('correct') ? '#e8f8f5' : (match.leftElement.classList.contains('incorrect') ? '#ffe5e9' : '#f0f4ff')}; border: 2px solid ${match.leftElement.classList.contains('correct') ? '#7dd3c0' : (match.leftElement.classList.contains('incorrect') ? '#ff8a9b' : '#a8c0ff')};`;
+                    matchDiv.innerHTML = `
+                        <span class="number-badge" style="background: #4F7CF4;">${id}</span>
+                        <span style="flex: 1;">${leftText}</span>
+                        <span style="font-weight: bold; color: #4F7CF4;">→</span>
+                        <span style="flex: 1; font-weight: bold;">${rightText}</span>
+                        <button onclick="removeMatch('${id}')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.9em;">✕</button>
+                    `;
+                    list.appendChild(matchDiv);
+                });
+            } else {
+                display.style.display = 'none';
+            }
+        }
+
+        function updateMatchesDisplayLinkers() {
+            const display = document.getElementById('matches-display-linkers');
+            const list = document.getElementById('matches-list-linkers');
+            if (Object.keys(matchesLinkers).length > 0) {
+                display.style.display = 'block';
+                list.innerHTML = '';
+                Object.keys(matchesLinkers).sort((a, b) => parseInt(a) - parseInt(b)).forEach(id => {
+                    const match = matchesLinkers[id];
+                    const leftText = match.leftElement.textContent.trim().replace(/^\d+\s*/, '');
+                    const rightText = match.rightElement.textContent.trim();
+                    const matchDiv = document.createElement('div');
+                    matchDiv.style.cssText = `margin: 8px 0; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 15px; background: ${match.leftElement.classList.contains('correct') ? '#e8f8f5' : (match.leftElement.classList.contains('incorrect') ? '#ffe5e9' : '#f0f4ff')}; border: 2px solid ${match.leftElement.classList.contains('correct') ? '#7dd3c0' : (match.leftElement.classList.contains('incorrect') ? '#ff8a9b' : '#a8c0ff')};`;
+                    matchDiv.innerHTML = `
+                        <span class="number-badge" style="background: #4F7CF4;">${parseInt(id) - 8}</span>
+                        <span style="flex: 1;">${leftText}</span>
+                        <span style="font-weight: bold; color: #4F7CF4;">→</span>
+                        <span style="flex: 1; font-weight: bold;">${rightText}</span>
+                        <button onclick="removeMatchLinker('${id}')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.9em;">✕</button>
+                    `;
+                    list.appendChild(matchDiv);
+                });
+            } else {
+                display.style.display = 'none';
+            }
+        }
+
+        // --- REMOVE MATCH FUNCTIONS ---
+
+        function removeMatch(id) {
+            if (matches[id]) {
+                const match = matches[id];
+                const pairClass = colourPairs[id];
+                match.leftElement.classList.remove('matched', pairClass, 'correct', 'incorrect', 'selected');
+                match.rightElement.classList.remove('matched', pairClass, 'correct', 'incorrect');
+                
+                Object.values(colourPairs).forEach(c => match.rightElement.classList.remove(c));
+                
+                delete matches[id];
+                updateMatchesDisplay();
+                document.getElementById('matching-feedback').innerHTML = '';
+            }
+        }
+
+        function removeMatchLinker(id) {
+            if (matchesLinkers[id]) {
+                const match = matchesLinkers[id];
+                const pairClass = colourPairs[id];
+                match.leftElement.classList.remove('matched', pairClass, 'correct', 'incorrect', 'selected');
+                match.rightElement.classList.remove('matched', pairClass, 'correct', 'incorrect');
+
+                Object.values(colourPairs).forEach(c => match.rightElement.classList.remove(c));
+
+                delete matchesLinkers[id];
+                updateMatchesDisplayLinkers();
+                document.getElementById('matching-feedback-linkers').innerHTML = '';
+            }
+        }
+
+        // --- CHECK ANSWER FUNCTIONS ---
+
+        function checkMatching() {
+            const correctAnswers = {
+                '1': 'explores', '2': 'contends', '3': 'demonstrates', '4': 'examines', 
+                '5': 'advocates', '6': 'underscores', '7': 'addresses', '8': 'reveals'
+            };
+            let correct = 0;
+            let total = Object.keys(correctAnswers).length;
+            const feedback = document.getElementById('matching-feedback');
+
+            if (Object.keys(matches).length === 0) {
+                feedback.innerHTML = '⚠️ Please make some matches first!';
+                feedback.style.color = '#ff9800';
+                return;
+            }
+
+            Object.keys(matches).forEach(id => {
+                const match = matches[id];
+                const userAnswer = match.value;
+                match.leftElement.classList.remove('correct', 'incorrect');
+                match.rightElement.classList.remove('correct', 'incorrect');
+
+                if (userAnswer === correctAnswers[id]) {
+                    match.leftElement.classList.add('correct');
+                    match.rightElement.classList.add('correct');
+                    correct++;
+                } else {
+                    match.leftElement.classList.add('incorrect');
+                    match.rightElement.classList.add('incorrect');
+                }
+            });
+            updateMatchesDisplay();
+
+            if (correct === total) {
+                feedback.innerHTML = '🎉 Perfect! You got all ' + total + ' correct! Well done!';
+                feedback.style.color = '#28a745';
+            } else {
+                feedback.innerHTML = '📊 You got ' + correct + ' correct out of ' + Object.keys(matches).length + ' attempts. Review the red ones and try again!';
+                feedback.style.color = '#ff9800';
+            }
+        }
+
+        function checkMatchingLinkers() {
+            const correctAnswers = {
+                '9': 'moreover', '10': 'nevertheless', '11': 'consequently', '12': 'furthermore',
+                '13': 'conversely', '14': 'notably', '15': 'whilst', '16': 'thereby'
+            };
+
+            let correct = 0;
+            let total = Object.keys(correctAnswers).length;
+            const feedback = document.getElementById('matching-feedback-linkers');
+
+            if (Object.keys(matchesLinkers).length === 0) {
+                feedback.innerHTML = '⚠️ Please make some matches first!';
+                feedback.style.color = '#ff9800';
+                return;
+            }
+
+            Object.keys(matchesLinkers).forEach(id => {
+                const match = matchesLinkers[id];
+                const userAnswer = match.value;
+                match.leftElement.classList.remove('correct', 'incorrect');
+                match.rightElement.classList.remove('correct', 'incorrect');
+
+                if (userAnswer === correctAnswers[id]) {
+                    match.leftElement.classList.add('correct');
+                    match.rightElement.classList.add('correct');
+                    correct++;
+                } else {
+                    match.leftElement.classList.add('incorrect');
+                    match.rightElement.classList.add('incorrect');
+                }
+            });
+            updateMatchesDisplayLinkers();
+
+            if (correct === total) {
+                feedback.innerHTML = '🎉 Perfect! You got all ' + total + ' correct! Excellent work!';
+                feedback.style.color = '#28a745';
+            } else {
+                feedback.innerHTML = '📊 You got ' + correct + ' correct out of ' + Object.keys(matchesLinkers).length + ' attempts. Review the red ones and try again!';
+                feedback.style.color = '#ff9800';
+            }
+        }
+
+        // --- RESET FUNCTIONS ---
+
+        function resetMatching() {
+            selectedLeft = null;
+            document.querySelectorAll('#ex1 .match-item').forEach(item => {
+                item.classList.remove('matched', 'selected', 'correct', 'incorrect');
+                Object.values(colourPairs).forEach(pairClass => { 
+                    item.classList.remove(pairClass); 
+                });
+            });
+            for (let key in matches) { delete matches[key]; }
+            document.getElementById('matching-feedback').innerHTML = '';
+            document.getElementById('matches-display').style.display = 'none';
+        }
+
+        function resetMatchingLinkers() {
+            selectedLeft = null;
+            document.querySelectorAll('#ex5 .match-item').forEach(item => {
+                item.classList.remove('matched', 'selected', 'correct', 'incorrect');
+                Object.values(colourPairs).forEach(pairClass => { 
+                    item.classList.remove(pairClass); 
+                });
+            });
+            for (let key in matchesLinkers) { delete matchesLinkers[key]; }
+            document.getElementById('matching-feedback-linkers').innerHTML = '';
+            document.getElementById('matches-display-linkers').style.display = 'none';
+        }
+
+        // --- SHOW ANSWER FUNCTION (EXO 2, 3, 4) ---
+
+        function showAnswer(textareaId, answer) {
+            const textarea = document.getElementById(textareaId);
+            const answerBox = document.getElementById('answer-' + textareaId);
+            
+            if (textarea.value.trim() === '') {
+                answerBox.innerHTML = '<strong>⚠️ Please write your answer first!</strong><br>Try combining the sentences before looking at the suggested answer.';
+                answerBox.style.background = '#fff3cd';
+                answerBox.style.borderColor = '#ffc107';
+                answerBox.classList.add('show');
+                
+                textarea.style.borderColor = '#ffc107';
+                textarea.focus();
+                setTimeout(() => { textarea.style.borderColor = '#ddd'; }, 2000);
+                
+                return;
+            }
+            
+            if (answerBox.classList.contains('show')) {
+                answerBox.classList.remove('show');
+            } else {
+                answerBox.innerHTML = '<strong>✅ Suggested Answer:</strong><br>' + answer + 
+                    '<br><br><em style="color: #666; font-size: 0.9em;">Compare your answer with this suggestion. There may be other correct ways to combine these sentences!</em>';
+                answerBox.style.background = '#e8f4f8';
+                answerBox.style.borderColor = '#2196F3';
+                answerBox.classList.add('show');
+            }
+        }
+
+        // --- COPY ALL ANSWERS FUNCTION (NEW) ---
+        function copyAllAnswers() {
+            let output = "--- RÉSULTATS D'EXERCICES (TERMINALE AMC) ---\n\n";
+            output += "Nom/Classe: [À COMPLÉTER]\nDate: " + new Date().toLocaleDateString('en-GB') + "\n\n";
+            output += "=================================================\n";
+            output += "PARTIE 1: VERBES PRÉCIS & MOTS DE LIAISON (MATCHING)\n";
+            output += "=================================================\n\n";
+
+            // 1. Matching Verbs (Exo 1)
+            output += "✅ Exercice 1: Verbes Précis\n";
+            if (Object.keys(matches).length > 0) {
+                Object.keys(matches).sort((a, b) => parseInt(a) - parseInt(b)).forEach(id => {
+                    const match = matches[id];
+                    const status = match.leftElement.classList.contains('correct') ? "CORRECTE" : (match.leftElement.classList.contains('incorrect') ? "INCORRECTE" : "NON VÉRIFIÉ");
+                    output += `(${id}) Intention: ${match.leftElement.textContent.trim()} -> Réponse: ${match.rightElement.textContent.trim()} [Statut: ${status}]\n`;
+                });
+            } else {
+                output += "-> Aucune paire sélectionnée.\n";
+            }
+            
+            output += "\n--- \n\n";
+
+            // 2. Matching Linkers (Exo 5)
+            output += "🔗 Exercice 5: Mots de Liaison\n";
+            if (Object.keys(matchesLinkers).length > 0) {
+                 Object.keys(matchesLinkers).sort((a, b) => parseInt(a) - parseInt(b)).forEach(id => {
+                    const match = matchesLinkers[id];
+                    const index = parseInt(id) - 8;
+                    const status = match.leftElement.classList.contains('correct') ? "CORRECTE" : (match.leftElement.classList.contains('incorrect') ? "INCORRECTE" : "NON VÉRIFIÉ");
+                    output += `(${index}) Fonction: ${match.leftElement.textContent.trim()} -> Réponse: ${match.rightElement.textContent.trim()} [Statut: ${status}]\n`;
+                });
+            } else {
+                output += "-> Aucune paire sélectionnée.\n";
+            }
+
+            output += "\n\n=================================================\n";
+            output += "PARTIE 2: PRODUCTION ET CONDENSATION (SYNTAXE)\n";
+            output += "=================================================\n\n";
+
+            // 3. Textarea Exercises (Exos 2, 3, 4, 6, 7)
+            const textareaIds = ['ex2-1', 'ex2-2', 'ex2-3', 'ex2-4', 'ex3-1', 'ex3-2', 'ex3-3', 'ex3-4', 'ex4-1', 'ex4-2', 'ex4-3', 'ex4-4', 'prod-1', 'prod-2', 'prod-3', 'prod-6'];
+            
+            textareaIds.forEach(id => {
+                const textarea = document.getElementById(id);
+                if (textarea) {
+                    const sectionTitle = textarea.closest('.exercise-box, .production-area').querySelector('h3').textContent.trim();
+                    const itemNumber = textarea.closest('.exercise-item') ? textarea.closest('.exercise-item').querySelector('strong').textContent.trim() : 'Synthèse';
+                    
+                    output += `[${sectionTitle.replace(/\s\S+$/, '')}] - ${itemNumber}\n`; // Nettoyage des emojis des titres de section
+                    output += `-> Votre Réponse: "${textarea.value.trim()}"\n\n`;
+                }
+            });
+
+            // Copy to clipboard logic
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(output).then(() => {
+                    alert("✅ Bon travail ! Vos réponses ont été copiées. Collez-les dans votre perle pour votre professeur.");
+                }, (err) => {
+                    alert('❌ Impossible de copier le texte. Veuillez copier manuellement le contenu de cette alerte dans un bloc-notes :\n\n' + output);
+                });
+            } else {
+                // Fallback for browsers that do not support navigator.clipboard
+                alert('❌ Votre navigateur ne supporte pas la copie automatique. Veuillez copier manuellement le contenu de cette alerte dans un bloc-notes :\n\n' + output);
+            }
+        }
+
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
